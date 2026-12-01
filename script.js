@@ -859,10 +859,11 @@ function jazaMwiliWaKadi(mwili, eventId, guestId, data){
       <span class="${rsvpDarasa}">${rsvpMaandishi}</span>
     </div>
     <div class="card-actions">
-      <button class="dl" onclick="downloadQR('${eventId}','${guestId}','${sanitizeFilename(data.name)}')">Pakua QR</button>
+      <button class="dl" onclick="downloadQR('${eventId}','${guestId}','${sanitizeFilename(data.name)}')">Download QR</button>
+      <button class="dl" onclick="haririSimu('${eventId}','${guestId}')">Edit Phone</button>
       ${kitufeWhatsApp}
       ${kitufeNamba}
-      <button class="dl del" onclick="deleteGuest('${eventId}','${guestId}')">Futa</button>
+      <button class="dl del" onclick="deleteGuest('${eventId}','${guestId}')">Delete</button>
     </div>
   `;
 }
@@ -988,7 +989,33 @@ async function deleteGuest(eventId, guestId){
     alert('Imeshindikana kufuta: ' + err.message);
   }
 }
+// Hariri namba ya simu ya mgeni aliyekwisha ongezwa
+async function haririSimu(eventId, guestId){
+  const g = dataZaWageni.get(guestId);
+  if(!g) return;
 
+  // Kisanduku kinaonyesha namba ya sasa; mtu anaweza kuibadilisha
+  const jibu = prompt('Andika namba mpya ya simu ya ' + g.name + ':', g.phone || '');
+
+  // Mtu akibonyeza Cancel, hatufanyi chochote
+  if(jibu === null) return;
+
+  // Safisha namba (mfano 712345678 inakuwa 0712345678)
+  const simuMpya = safishaNambaYaSimu(jibu);
+
+  if(!simuMpya){
+    alert('Namba haiwezi kuwa tupu.');
+    return;
+  }
+
+  try{
+    await db.collection('events').doc(eventId).collection('guests').doc(guestId)
+      .update({ phone: simuMpya });
+  }catch(err){
+    console.error(err);
+    alert('Imeshindikana kuedit namba: ' + err.message);
+  }
+}
 // Pakua QR: kubwa na mpaka mweupe mpana kuzunguka (rahisi kusoma kwa kamera dhaifu)
 function downloadQR(eventId, guestId, filename){
   const ukubwaQR = 800;   // ukubwa wa QR yenyewe
