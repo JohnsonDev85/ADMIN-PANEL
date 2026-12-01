@@ -141,6 +141,20 @@ textarea{ min-height:100px; resize:vertical; line-height:1.6; }
   font-weight:600;
   cursor:pointer;
 }
+/* Vitufe vya kadi: vishuke mstari wa pili badala ya kutoka nje */
+.card-actions{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-actions .dl{
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
 .tab.active{
   background:rgba(255,255,255,0.15);
   border-color:rgba(255,255,255,0.6);
