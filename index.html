@@ -357,7 +357,30 @@
 
       <div id="mchOrodha"></div>
     </div>
+    <!-- ================= SEHEMU YA GHARAMA ================= -->
+    <div id="sehemuGharama" style="display:none;">
 
+      <div class="panel">
+        <div class="section-title">Gharama za Kadi <div class="divider"></div></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ghIdadi">Idadi ya Kadi</label>
+            <input type="number" id="ghIdadi" min="0" placeholder="mfano: 150" oninput="ghHesabu()" />
+          </div>
+          <div class="field">
+            <label for="ghBei">Bei kwa Kadi (TSh)</label>
+            <input type="number" id="ghBei" min="0" placeholder="mfano: 500" oninput="ghHesabu()" />
+          </div>
+        </div>
+
+        <div style="margin-top:14px;padding:16px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;background:rgba(255,255,255,0.05);text-align:center;">
+          <div style="font-size:13px;opacity:0.8;">Jumla ya Gharama</div>
+          <div id="ghJumla" style="font-size:30px;font-weight:700;line-height:1.2;margin-top:4px;">TSh 0</div>
+        </div>
+      </div>
+
+    </div>
   </div>
 
 <script src="script.js?v=23"></script>
