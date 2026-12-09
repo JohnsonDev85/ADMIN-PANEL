@@ -1275,6 +1275,14 @@ function badilishaSehemu(jina){
 }
 
 // ============ MICHANGO ============
+// ============ GHARAMA ZA KADI ============
+function ghHesabu(){
+  const idadi = parseFloat(document.getElementById('ghIdadi').value) || 0;
+  const bei = parseFloat(document.getElementById('ghBei').value) || 0;
+  const jumla = idadi * bei;
+  document.getElementById('ghJumla').textContent =
+    'TSh ' + jumla.toLocaleString('en-US');
+}
 const UFUNGUO_UJUMBE_MCH = 'johcards_michango_ujumbe';
 const UJUMBE_MCH_MWANZO =
   'Habari [JINA], tunaomba mchango wako kwa ajili ya ... Asante sana na Mungu akubariki.';
