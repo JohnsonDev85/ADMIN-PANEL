@@ -167,7 +167,7 @@ function tumaWhatsApp(guestId){
   ujumbe = ujumbe
     .replace(/\[JINA\]/gi, g.name || '')
     .replace(/\[TUKIO\]/gi, jinaLaTukio)
-        .replace(/\[ALIKA\]/gi, g.aina === 'double' ? 'kuwaalika' : 'kukualika')
+    .replace(/\[ALIKA\]/gi, g.aina === 'double' ? 'kuwaalika' : 'kukualika')
     .replace(/\[KODI\]/gi, g.namba || '')
     .replace(/\[RSVP\]/gi, linkYaRsvp);
 
@@ -342,10 +342,57 @@ async function onEventSelected(eventId){
     document.getElementById('activeEventTag').textContent =
       `Tukio hai: ${activeEventData.name} (${activeEventData.code})`;
 
+    // Jaza bei ya kadi iliyohifadhiwa kwa tukio hili
+    document.getElementById('gharamaBei').value = activeEventData.beiYaKadi || '';
+    document.getElementById('gharamaStatus').textContent = '';
+
     listenToGuests(eventId);
   }catch(err){
     console.error('onEventSelected error:', err);
     alert('Imeshindikana kupakia tukio: ' + err.message);
+  }
+}
+
+// ============ GHARAMA ZA KADI (kwa msimamizi tu) ============
+
+// Onyesha gharama: idadi ya kadi x bei kwa kadi
+function sasishaGharama(idadi){
+  const bei = (activeEventData && Number(activeEventData.beiYaKadi)) || 0;
+  const jumla = idadi * bei;
+
+  const elIdadi = document.getElementById('gharamaIdadi');
+  const elBei = document.getElementById('gharamaBeiOnyesho');
+  const elJumla = document.getElementById('gharamaJumla');
+  if(!elIdadi || !elBei || !elJumla) return;
+
+  elIdadi.textContent = idadi;
+  elBei.textContent = bei.toLocaleString('en-US');
+  elJumla.textContent = 'TSh ' + jumla.toLocaleString('en-US');
+}
+
+// Hifadhi bei kwa kadi kwenye tukio hili
+async function hifadhiBeiYaKadi(){
+  const status = document.getElementById('gharamaStatus');
+  if(!activeEventId || !activeEventData){
+    status.textContent = 'Chagua tukio kwanza.';
+    return;
+  }
+
+  const bei = parseFloat(document.getElementById('gharamaBei').value);
+  if(isNaN(bei) || bei < 0){
+    status.textContent = 'Andika bei sahihi.';
+    return;
+  }
+
+  status.textContent = 'Inahifadhi...';
+  try{
+    await db.collection('events').doc(activeEventId).update({ beiYaKadi: bei });
+    activeEventData.beiYaKadi = bei;
+    sasishaGharama(Number(document.getElementById('statJumla').textContent) || 0);
+    status.textContent = 'Bei imehifadhiwa!';
+  }catch(err){
+    console.error(err);
+    status.textContent = 'Hitilafu: ' + err.message;
   }
 }
 
@@ -766,6 +813,9 @@ function sasishaTakwimu(docs){
   wekaThamani('statRsvpYes', rsvpNdiyo);
   wekaThamani('statRsvpNo', rsvpHapana);
   wekaThamani('statRsvpNone', rsvpBado);
+
+  // Gharama inahesabiwa yenyewe kutoka idadi ya wageni
+  sasishaGharama(jumla);
 }
 
 // Futa kadi zote kwenye ukurasa na usafishe mwangalizi wa QR
@@ -989,6 +1039,7 @@ async function deleteGuest(eventId, guestId){
     alert('Imeshindikana kufuta: ' + err.message);
   }
 }
+
 // Hariri namba ya simu ya mgeni aliyekwisha ongezwa
 async function haririSimu(eventId, guestId){
   const g = dataZaWageni.get(guestId);
@@ -1016,6 +1067,7 @@ async function haririSimu(eventId, guestId){
     alert('Imeshindikana kuedit namba: ' + err.message);
   }
 }
+
 // Pakua QR: kubwa na mpaka mweupe mpana kuzunguka (rahisi kusoma kwa kamera dhaifu)
 function downloadQR(eventId, guestId, filename){
   const ukubwaQR = 800;   // ukubwa wa QR yenyewe
@@ -1105,6 +1157,7 @@ async function downloadExcelNambaZamani(){
     alert('Imeshindikana kutengeneza Excel: ' + err.message);
   }
 }
+
 // ============ EXCEL YA NAMBA (KWA SMS) ============
 // Kundi: "wapya" = wageni ambao bado hawajapakuliwa, "wote" = wageni wote
 // Safu: jina | namba ya simu | kodi | aina
@@ -1256,68 +1309,20 @@ async function downloadExcelRsvp(){
     alert('Imeshindikana kutengeneza Excel: ' + err.message);
   }
 }
+
 // ============ KUBADILISHA SEHEMU (WAGENI / MICHANGO) ============
 function badilishaSehemu(jina){
   const niWageni = (jina === 'wageni');
-  const niMichango = (jina === 'michango');
-  const niGharama = (jina === 'gharama');
-
   document.getElementById('sehemuWageni').style.display = niWageni ? '' : 'none';
-  document.getElementById('sehemuMichango').style.display = niMichango ? '' : 'none';
-  document.getElementById('sehemuGharama').style.display = niGharama ? '' : 'none';
-
+  document.getElementById('sehemuMichango').style.display = niWageni ? 'none' : '';
   document.getElementById('tabWageni').classList.toggle('active', niWageni);
-  document.getElementById('tabMichango').classList.toggle('active', niMichango);
-  document.getElementById('tabGharama').classList.toggle('active', niGharama);
+  document.getElementById('tabMichango').classList.toggle('active', !niWageni);
 
   // Pakia orodha ya michango mara ya kwanza tu unapofungua sehemu hii
-  if(niMichango && !michangoUnsub) michangoSikiliza();
+  if(!niWageni && !michangoUnsub) michangoSikiliza();
 }
 
 // ============ MICHANGO ============
-// ============ GHARAMA ZA KADI ============
-function ghHesabu(){
-  const idadi = parseFloat(document.getElementById('ghIdadi').value) || 0;
-  const bei = parseFloat(document.getElementById('ghBei').value) || 0;
-  const jumla = idadi * bei;
-  document.getElementById('ghJumla').textContent =
-    'TSh ' + jumla.toLocaleString('en-US');
-}
-// Onyesha gharama kwenye card ya tukio
-function sasishaGharama(idadi){
-  const bei = (activeEventData && Number(activeEventData.beiYaKadi)) || 0;
-  const jumla = idadi * bei;
-
-  document.getElementById('gharamaIdadi').textContent = idadi;
-  document.getElementById('gharamaBeiOnyesho').textContent = bei.toLocaleString('en-US');
-  document.getElementById('gharamaJumla').textContent = 'TSh ' + jumla.toLocaleString('en-US');
-}
-
-// Hifadhi bei kwa kadi kwenye tukio hili
-async function hifadhiBeiYaKadi(){
-  const status = document.getElementById('gharamaStatus');
-  if(!activeEventId || !activeEventData){
-    status.textContent = 'Chagua tukio kwanza.';
-    return;
-  }
-
-  const bei = parseFloat(document.getElementById('gharamaBei').value);
-  if(isNaN(bei) || bei < 0){
-    status.textContent = 'Andika bei sahihi.';
-    return;
-  }
-
-  status.textContent = 'Inahifadhi...';
-  try{
-    await db.collection('events').doc(activeEventId).update({ beiYaKadi: bei });
-    activeEventData.beiYaKadi = bei;
-    sasishaGharama(Number(document.getElementById('statJumla').textContent) || 0);
-    status.textContent = 'Bei imehifadhiwa!';
-  }catch(err){
-    console.error(err);
-    status.textContent = 'Hitilafu: ' + err.message;
-  }
-}
 const UFUNGUO_UJUMBE_MCH = 'johcards_michango_ujumbe';
 const UJUMBE_MCH_MWANZO =
   'Habari [JINA], tunaomba mchango wako kwa ajili ya ... Asante sana na Mungu akubariki.';
