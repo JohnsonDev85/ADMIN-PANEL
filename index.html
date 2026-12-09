@@ -67,9 +67,9 @@
 
     <!-- VITUFE VYA KUBADILISHA SEHEMU -->
     <div class="tabs">
-  <button class="tab active" id="tabWageni" onclick="badilishaSehemu('wageni')">Wageni wa Tukio</button>
-  <button class="tab" id="tabMichango" onclick="badilishaSehemu('michango')">Michango</button>
-</div>
+      <button class="tab active" id="tabWageni" onclick="badilishaSehemu('wageni')">Wageni wa Tukio</button>
+      <button class="tab" id="tabMichango" onclick="badilishaSehemu('michango')">Michango</button>
+    </div>
 
     <!-- ================= SEHEMU YA WAGENI ================= -->
     <div id="sehemuWageni">
@@ -127,7 +127,7 @@
         <div class="section-title">2. Ongeza Wageni <div class="divider"></div></div>
         <div class="active-event-tag" id="activeEventTag"></div>
 
-                <!-- CARD YA GHARAMA (ya msimamizi tu) -->
+        <!-- CARD YA GHARAMA (ya msimamizi tu) -->
         <div style="margin:14px 0;padding:14px 16px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;background:rgba(255,255,255,0.05);">
           <div style="font-size:13px;opacity:0.8;margin-bottom:10px;">Gharama za Kadi (kwa matumizi yako tu)</div>
 
@@ -249,7 +249,7 @@
           </div>
         </div>
 
-               <!-- Excel ya mahudhurio (RSVP) -->
+        <!-- Excel ya mahudhurio (RSVP) -->
         <div class="field-row">
           <div class="field">
             <label for="excelKundi">Pakua Excel ya Mahudhurio</label>
@@ -262,7 +262,8 @@
             <button class="btn" style="margin-top:8px;" onclick="downloadExcelRsvp()">Pakua Excel ya Mahudhurio</button>
           </div>
         </div>
-                <!-- Excel ya namba kwa ajili ya SMS -->
+
+        <!-- Excel ya namba kwa ajili ya SMS -->
         <div class="field-row">
           <div class="field">
             <label for="excelNambaKundi">Excel ya Namba (kwa SMS)</label>
@@ -380,32 +381,9 @@
 
       <div id="mchOrodha"></div>
     </div>
-    <!-- ================= SEHEMU YA GHARAMA ================= -->
-    <div id="sehemuGharama" style="display:none;">
 
-      <div class="panel">
-        <div class="section-title">Gharama za Kadi <div class="divider"></div></div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="ghIdadi">Idadi ya Kadi</label>
-            <input type="number" id="ghIdadi" min="0" placeholder="mfano: 150" oninput="ghHesabu()" />
-          </div>
-          <div class="field">
-            <label for="ghBei">Bei kwa Kadi (TSh)</label>
-            <input type="number" id="ghBei" min="0" placeholder="mfano: 500" oninput="ghHesabu()" />
-          </div>
-        </div>
-
-        <div style="margin-top:14px;padding:16px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;background:rgba(255,255,255,0.05);text-align:center;">
-          <div style="font-size:13px;opacity:0.8;">Jumla ya Gharama</div>
-          <div id="ghJumla" style="font-size:30px;font-weight:700;line-height:1.2;margin-top:4px;">TSh 0</div>
-        </div>
-      </div>
-
-    </div>
   </div>
 
-<script src="script.js?v=25"></script>
+<script src="script.js?v=26"></script>
 </body>
 </html>
