@@ -1259,13 +1259,19 @@ async function downloadExcelRsvp(){
 // ============ KUBADILISHA SEHEMU (WAGENI / MICHANGO) ============
 function badilishaSehemu(jina){
   const niWageni = (jina === 'wageni');
+  const niMichango = (jina === 'michango');
+  const niGharama = (jina === 'gharama');
+
   document.getElementById('sehemuWageni').style.display = niWageni ? '' : 'none';
-  document.getElementById('sehemuMichango').style.display = niWageni ? 'none' : '';
+  document.getElementById('sehemuMichango').style.display = niMichango ? '' : 'none';
+  document.getElementById('sehemuGharama').style.display = niGharama ? '' : 'none';
+
   document.getElementById('tabWageni').classList.toggle('active', niWageni);
-  document.getElementById('tabMichango').classList.toggle('active', !niWageni);
+  document.getElementById('tabMichango').classList.toggle('active', niMichango);
+  document.getElementById('tabGharama').classList.toggle('active', niGharama);
 
   // Pakia orodha ya michango mara ya kwanza tu unapofungua sehemu hii
-  if(!niWageni && !michangoUnsub) michangoSikiliza();
+  if(niMichango && !michangoUnsub) michangoSikiliza();
 }
 
 // ============ MICHANGO ============
