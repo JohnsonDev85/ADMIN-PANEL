@@ -1283,6 +1283,41 @@ function ghHesabu(){
   document.getElementById('ghJumla').textContent =
     'TSh ' + jumla.toLocaleString('en-US');
 }
+// Onyesha gharama kwenye card ya tukio
+function sasishaGharama(idadi){
+  const bei = (activeEventData && Number(activeEventData.beiYaKadi)) || 0;
+  const jumla = idadi * bei;
+
+  document.getElementById('gharamaIdadi').textContent = idadi;
+  document.getElementById('gharamaBeiOnyesho').textContent = bei.toLocaleString('en-US');
+  document.getElementById('gharamaJumla').textContent = 'TSh ' + jumla.toLocaleString('en-US');
+}
+
+// Hifadhi bei kwa kadi kwenye tukio hili
+async function hifadhiBeiYaKadi(){
+  const status = document.getElementById('gharamaStatus');
+  if(!activeEventId || !activeEventData){
+    status.textContent = 'Chagua tukio kwanza.';
+    return;
+  }
+
+  const bei = parseFloat(document.getElementById('gharamaBei').value);
+  if(isNaN(bei) || bei < 0){
+    status.textContent = 'Andika bei sahihi.';
+    return;
+  }
+
+  status.textContent = 'Inahifadhi...';
+  try{
+    await db.collection('events').doc(activeEventId).update({ beiYaKadi: bei });
+    activeEventData.beiYaKadi = bei;
+    sasishaGharama(Number(document.getElementById('statJumla').textContent) || 0);
+    status.textContent = 'Bei imehifadhiwa!';
+  }catch(err){
+    console.error(err);
+    status.textContent = 'Hitilafu: ' + err.message;
+  }
+}
 const UFUNGUO_UJUMBE_MCH = 'johcards_michango_ujumbe';
 const UJUMBE_MCH_MWANZO =
   'Habari [JINA], tunaomba mchango wako kwa ajili ya ... Asante sana na Mungu akubariki.';
