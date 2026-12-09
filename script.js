@@ -395,7 +395,14 @@ async function hifadhiBeiYaKadi(){
     status.textContent = 'Hitilafu: ' + err.message;
   }
 }
-
+// Onyesha au ficha card ya gharama
+function badilishaGharama(){
+  const kisanduku = document.getElementById('gharamaKisanduku');
+  const kitufe = document.getElementById('gharamaKitufe');
+  const imefichwa = kisanduku.style.display === 'none';
+  kisanduku.style.display = imefichwa ? 'block' : 'none';
+  kitufe.textContent = imefichwa ? 'Ficha Gharama' : 'Onyesha Gharama';
+}
 // ============ GUESTS ============
 
 // Badilisha kati ya kuandika na kupakia faili
