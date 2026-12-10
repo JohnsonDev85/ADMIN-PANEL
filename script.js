@@ -1166,7 +1166,8 @@ async function downloadExcelNambaZamani(){
 }
 
 // ============ EXCEL YA NAMBA (KWA SMS) ============
-// Kundi: "wapya" = wageni ambao bado hawajapakuliwa, "wote" = wageni wote
+// Kundi: "wapya" = wageni ambao bado hawajapakuliwa NA hawajajibu RSVP (si yes wala no)
+//        "wote"  = wageni wote
 // Safu: jina | namba ya simu | kodi | aina
 // Baada ya kupakua, wageni waliopakuliwa wanawekewa alama (smsExported: true)
 async function downloadExcelNamba(){
@@ -1192,13 +1193,18 @@ async function downloadExcelNamba(){
     snap.forEach(doc => orodha.push({ ref: doc.ref, data: doc.data() }));
 
     // Chuja kulingana na kundi
+    // "wapya" = hawajapakuliwa kwa SMS NA hawajajibu RSVP (si yes wala no)
     if(kundi === 'wapya'){
-      orodha = orodha.filter(x => x.data.smsExported !== true);
+      orodha = orodha.filter(x =>
+        x.data.smsExported !== true &&
+        x.data.rsvp !== 'yes' &&
+        x.data.rsvp !== 'no'
+      );
     }
 
     if(orodha.length === 0){
       alert(kundi === 'wapya'
-        ? 'Hakuna wageni wapya. Wote washapakuliwa tayari. Chagua "Wote" kama unataka kuwapakua tena.'
+        ? 'Hakuna wageni wapya wa kutumiwa SMS. Wote washapakuliwa au washajibu RSVP. Chagua "Wote" kama unataka kuwapakua tena.'
         : 'Hakuna wageni kwenye tukio hili.');
       return;
     }
